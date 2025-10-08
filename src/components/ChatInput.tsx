@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import { useForm } from "react-hook-form";
 import { FaArrowUp } from "react-icons/fa";
 
@@ -21,7 +22,7 @@ const ChatInput = ({
   });
   const messageValue = watch("message", "");
 
-  const onSubmit = handleSubmit(async ({ message }) => {
+  const validateInputAndSubmit = async ({ message }: ChatFormData) => {
     const trimmed = message.trim();
     if (!trimmed || disabled) {
       return;
@@ -29,7 +30,15 @@ const ChatInput = ({
 
     await onSend?.(trimmed);
     reset({ message: "" });
-  });
+  };
+  const onSubmit = handleSubmit(validateInputAndSubmit);
+
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === "Enter" && !event.shiftKey && !disabled) {
+      event.preventDefault();
+      void onSubmit();
+    }
+  };
 
   return (
     <form
@@ -41,6 +50,7 @@ const ChatInput = ({
         placeholder={placeholder}
         disabled={disabled}
         rows={4}
+        onKeyDown={handleKeyDown}
         className="w-full resize-none border-none bg-transparent pr-16 pb-12 text-base text-gray-800 outline-none placeholder:text-gray-400 focus:ring-0"
       />
 
