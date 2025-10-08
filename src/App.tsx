@@ -1,7 +1,12 @@
 import "./App.css";
+import ChatInput from "./components/ChatInput";
 
 function App() {
-  return <p className="font-bold text-2xl p-4">Hello world!</p>;
+  return (
+    <div className="p-8">
+      <ChatInput />
+    </div>
+  );
 }
 
 export default App;

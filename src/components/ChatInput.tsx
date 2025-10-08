@@ -1,0 +1,54 @@
+import { type FormEvent, useState } from "react";
+import { FaArrowUp } from "react-icons/fa";
+
+export interface ChatInputProps {
+  placeholder?: string;
+  disabled?: boolean;
+  onSend?: (message: string) => void | Promise<void>;
+}
+
+const ChatInput = ({
+  placeholder = "Ask anything",
+  disabled = false,
+  onSend,
+}: ChatInputProps) => {
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const trimmed = message.trim();
+    if (!trimmed || disabled) {
+      return;
+    }
+
+    await onSend?.(trimmed);
+    setMessage("");
+  };
+
+  return (
+    <form
+      onSubmit={handleSubmit}
+      className="relative w-full rounded-3xl border-2 border-gray-200 bg-white p-4"
+    >
+      <textarea
+        value={message}
+        onChange={(event) => setMessage(event.target.value)}
+        placeholder={placeholder}
+        disabled={disabled}
+        rows={4}
+        className="w-full resize-none border-none bg-transparent pr-16 pb-12 text-base text-gray-800 outline-none placeholder:text-gray-400 focus:ring-0"
+      />
+
+      <button
+        type="submit"
+        disabled={!message.trim() || disabled}
+        aria-label="Send message"
+        className="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-gray-900 text-white font-bold transition-opacity hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        <FaArrowUp />
+      </button>
+    </form>
+  );
+};
+
+export default ChatInput;
