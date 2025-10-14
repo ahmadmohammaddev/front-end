@@ -67,7 +67,7 @@ const ChatBot = () => {
   };
 
   return (
-    <div className='flex flex-col h-[500px] border rounded-lg shadow-lg bg-white'>
+    <div className='flex flex-col h-[500px] '>
       <div className='flex-1 overflow-y-auto p-4 space-y-4'>
         {messages.map((message) => (
           <div
@@ -96,13 +96,11 @@ const ChatBot = () => {
         )}
       </div>
 
-      <div className='border-t p-4'>
-        <ChatInput
-          onSend={handleSend}
-          placeholder='Type your message...'
-          disabled={isLoading}
-        />
-      </div>
+      <ChatInput
+        onSend={handleSend}
+        placeholder='Type your message...'
+        disabled={isLoading}
+      />
     </div>
   );
 };
