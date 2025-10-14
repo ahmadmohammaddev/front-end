@@ -49,6 +49,7 @@ const ChatInput = ({
         {...register("message")}
         placeholder={placeholder}
         disabled={disabled}
+        autoFocus
         rows={4}
         onKeyDown={handleKeyDown}
         className="w-full resize-none border-none bg-transparent pr-16 pb-12 text-base text-gray-800 outline-none placeholder:text-gray-400 focus:ring-0"
