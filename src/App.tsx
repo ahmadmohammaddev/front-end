@@ -1,10 +1,10 @@
-import "./App.css";
-import ChatInput from "./components/ChatInput";
+import './App.css';
+import ChatBot from './components/ChatBot';
 
 function App() {
   return (
-    <div className="p-8">
-      <ChatInput />
+    <div className='p-8'>
+      <ChatBot />
     </div>
   );
 }
