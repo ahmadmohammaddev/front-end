@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import axios from 'axios';
+import ReactMarkdown from 'react-markdown';
 import ChatInput from './ChatInput';
 
 interface Message {
@@ -88,7 +89,7 @@ const ChatBot = () => {
                   : 'bg-gray-200 text-gray-800'
               }`}
             >
-              {message.text}
+              <ReactMarkdown>{message.text}</ReactMarkdown>
             </div>
           </div>
         ))}
